@@ -1,0 +1,10 @@
+Flask
+flask-socketio
+tensorflow
+opencv-python
+numpy
+mediapipe
+Pillow
+pyttsx3
+googletrans==4.0.0-rc1
+eventlet

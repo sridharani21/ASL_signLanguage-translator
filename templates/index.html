@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ASL Multi-Language Translator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+       /* ======================= */
+/* General Reset & Body */
+/* ======================= */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: "Outfit", sans-serif; 
+}
+
+body { 
+    text-align: center; 
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1d3e 100%);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ======================= */
+/* Navbar */
+/* ======================= */
+header { 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    background: rgba(10, 14, 39, 0.95);
+    backdrop-filter: blur(10px);
+    color: #fff; 
+    padding: 1.2rem 2rem;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+nav .logo { 
+    font-size: 1.6rem; 
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    gap: 2rem; 
+}
+
+nav ul li a { 
+    color: #e2e8f0; 
+    transition: color 0.3s ease;
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover { 
+    color: #a78bfa; 
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+@media(max-width:768px) { 
+    nav ul { 
+        flex-direction: column; 
+        gap: 1rem; 
+        margin-top: 1rem; 
+    } 
+}
+
+/* ======================= */
+/* Sections */
+/* ======================= */
+section { 
+    min-height: 100vh; 
+    padding: 5rem 2rem; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    position: relative;
+}
+
+section h2 { 
+    font-size: 3.5rem; 
+    font-weight: 700;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+}
+
+section p { 
+    max-width: 900px; 
+    font-size: 1.3em; 
+    text-align: center;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+/* ======================= */
+/* Home Section */
+/* ======================= */
+#home {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1d3e 50%, #2d1b4e 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+#home::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite;
+}
+
+#home h2 {
+    font-size: 4rem;
+    animation: float 3s ease-in-out infinite;
+    z-index: 1;
+    position: relative;
+}
+
+#home p {
+    font-size: 1.4rem;
+    z-index: 1;
+    position: relative;
+}
+
+/* ======================= */
+/* About Section */
+/* ======================= */
+#about {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    position: relative;
+}
+
+#about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #667eea, transparent);
+}
+
+#about p {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ======================= */
+/* Steps Section */
+/* ======================= */
+#steps {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1d3e 100%);
+}
+
+.steps-container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 2.5rem; 
+    justify-content: center; 
+    margin-top: 3rem;
+    max-width: 1200px;
+}
+
+.step-box { 
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem 2rem; 
+    border-radius: 20px; 
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    max-width: 320px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.step-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.step-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 48px rgba(102, 126, 234, 0.4);
+}
+
+.step-box h3 { 
+    color: #a78bfa; 
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.step-box p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+#learn_asl {
+    margin-top: 3rem;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#learn_asl:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+}
+
+#asl_alphabets { 
+    margin-top: 2rem; 
+    max-width: 700px; 
+    width: 90%; 
+    display: none; 
+    border-radius: 15px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ======================= */
+/* Live Translation Section */
+/* ======================= */
+#live {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+}
+
+.live-container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 3rem; 
+    justify-content: center; 
+    align-items: flex-start;
+    margin-top: 2rem;
+    max-width: 1400px;
+}
+
+.video-container, 
+.asl-container { 
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 2rem; 
+    border-radius: 20px; 
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.video-container h3,
+.asl-container h3 {
+    color: #a78bfa;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+#video_feed { 
+    width: 600px; 
+    max-width: 100%; 
+    border-radius: 15px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ======================= */
+/* Buttons */
+/* ======================= */
+button { 
+    cursor: pointer; 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff; 
+    border: none; 
+    padding: 0.7rem 1.5rem; 
+    border-radius: 50px; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+button:hover { 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#start_camera {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+#start_camera:hover {
+    box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+}
+
+#stop_camera {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+#stop_camera:hover {
+    box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+}
+
+#clear_sentence {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+#clear_sentence:hover {
+    box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+}
+
+#backspace {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+#backspace:hover {
+    box-shadow: 0 6px 25px rgba(245, 158, 11, 0.5);
+}
+
+#speak_sentence,
+#speak_translated {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+#speak_sentence:hover,
+#speak_translated:hover {
+    box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+}
+
+#translate_sentence {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+#translate_sentence:hover {
+    box-shadow: 0 6px 25px rgba(6, 182, 212, 0.5);
+}
+
+#mic_button {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+}
+
+#mic_button:hover {
+    box-shadow: 0 6px 25px rgba(236, 72, 153, 0.5);
+}
+
+#stop_listen {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+#stop_listen:hover {
+    box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+}
+
+#show_asl {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ======================= */
+/* Form Elements */
+/* ======================= */
+#language_select {
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0.4rem;
+    transition: all 0.3s ease;
+}
+
+#language_select:hover {
+    border-color: #667eea;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#language_select option {
+    background: #1e1b4b;
+    color: #fff;
+}
+
+input[type="text"] { 
+    padding: 0.7rem 1rem; 
+    border-radius: 50px; 
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    width: 100px; 
+    text-align: center;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#letter_input {
+    width: 80px;
+}
+
+/* ======================= */
+/* Text Display Areas */
+/* ======================= */
+#asl_sentence,
+#translated_text {
+    color: #a78bfa !important;
+    font-weight: 600 !important;
+    font-size: 1.3rem;
+    min-height: 40px;
+    padding: 1rem;
+    background: rgba(167, 139, 250, 0.1);
+    border-radius: 10px;
+    margin: 1rem 0;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+/* ======================= */
+/* ASL Images Container */
+/* ======================= */
+#input_asl_images { 
+    display: flex; 
+    gap: 15px; 
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+#input_asl_images img { 
+    border-radius: 10px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#input_asl_images img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+/* ======================= */
+/* Footer */
+/* ======================= */
+footer { 
+    background: rgba(10, 14, 39, 0.95);
+    border-top: 1px solid rgba(102, 126, 234, 0.2);
+    color: #cbd5e1; 
+    padding: 2.5rem; 
+    margin-top: 2rem;
+    font-size: 0.95rem;
+}
+
+footer p {
+    margin: 0.5rem 0;
+}
+
+footer p:last-child {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* ======================= */
+/* Animations */
+/* ======================= */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ======================= */
+/* Responsive Design */
+/* ======================= */
+@media(max-width:1024px) { 
+    #video_feed { 
+        width: 500px; 
+    } 
+}
+
+@media(max-width:768px) { 
+    section h2 { 
+        font-size: 2.5em; 
+    }
+    
+    #home h2 {
+        font-size: 2.5em;
+    }
+    
+    #video_feed { 
+        width: 400px; 
+    } 
+    
+    input[type="text"] { 
+        width: 60px; 
+    }
+    
+    #letter_input {
+        width: 60px;
+    }
+    
+    .steps-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .step-box {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media(max-width:480px) { 
+    section {
+        padding: 3rem 1rem;
+    }
+    
+    section h2 {
+        font-size: 2em;
+    }
+    
+    #home h2 {
+        font-size: 2em;
+    }
+    
+    #video_feed { 
+        width: 300px; 
+    } 
+    
+    input[type="text"] { 
+        width: 50px; 
+    }
+    
+    #letter_input {
+        width: 50px;
+    }
+    
+    button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">ASL Translator</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#steps">Steps</a></li>
+            <li><a href="#live">Live Translation</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="home">
+    <h2>Welcome to ASL Multi-Language Translator</h2>
+    <p>Translate ASL gestures into text and speech in multiple languages, or type/speak a letter to see its ASL representation instantly.</p>
+</section>
+
+<section id="about">
+    <h2>About the Project</h2>
+    <p>This project uses a camera and machine learning to recognize ASL hand gestures. It can translate the predicted ASL sentence into multiple languages and speak the result using text-to-speech.</p>
+</section>
+
+<section id="steps">
+    <h2>How It Works</h2>
+    <div class="steps-container">
+        <div class="step-box">
+            <h3>Step 1</h3>
+            <p>Start the camera and show ASL gestures.</p>
+        </div>
+        <div class="step-box">
+            <h3>Step 2</h3>
+            <p>The system predicts letters and forms a sentence.</p>
+        </div>
+        <div class="step-box">
+            <h3>Step 3</h3>
+            <p>Translate to any supported language and hear it spoken.</p>
+        </div>
+    </div>
+    <button id="learn_asl" style="margin-top:20px;">Learn ASL</button>
+    <br>
+    <img id="asl_alphabets" src="/static/images/asl_alphabets.png" alt="ASL Alphabets">
+</section>
+
+<section id="live">
+    <h2>Live ASL Translation</h2>
+    <div class="live-container">
+        <div class="video-container">
+            <h3>Camera Feed</h3>
+            <button id="start_camera">Start Camera</button>
+            <button id="stop_camera">Stop Camera</button>
+            <br><br>
+            <img id="video_feed" src="">
+        </div>
+        <div class="asl-container">
+            <h3>Predicted ASL Sentence</h3>
+            <p id="asl_sentence" style="color:#0a6cf1; font-weight:bold;"></p>
+            <button id="clear_sentence">Clear</button>
+            <button id="backspace">Backspace</button>
+            <button id="speak_sentence">Speak ASL Sentence</button>
+
+            <h3>Translation</h3>
+            <select id="language_select">
+                <option value="ta">Tamil</option>
+                <option value="hi">Hindi</option>
+                <option value="fr">French</option>
+                <option value="es">Spanish</option>
+                <option value="de">German</option>
+                <option value="zh-cn">Chinese</option>
+            </select>
+            <button id="translate_sentence">Translate</button>
+            <button id="speak_translated">Speak Translated</button>
+            <p id="translated_text" style="color:#0a6cf1; font-weight:bold;"></p>
+
+            <h3>Type or Speak a Letter</h3>
+            <input type="text" id="letter_input" placeholder="Type letters">
+            <button id="mic_button">🎤 Speak</button>
+            <button id="stop_listen">🛑 Stop Listening</button>
+            <button id="show_asl">Show ASL</button>
+
+            <h3>ASL for Input</h3>
+            <div id="input_asl_images" style="display:flex; gap:10px; flex-wrap: wrap;"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 ASL Translator. All Rights Reserved.</p>
+    <p>Developed by @sridharani @kaavya @PrithiJessica</p>
+</footer>
+
+<script>
+function fetchSentence() {
+    $.get('/get_sentence', function(data) {
+        $('#asl_sentence').text(data.sentence);
+    });
+}
+
+$(document).ready(function() {
+    $('#start_camera').click(()=> $.post('/start_camera',{},()=> $('#video_feed').attr('src','/video_feed')));
+    $('#stop_camera').click(()=> $.post('/stop_camera',{},()=> $('#video_feed').attr('src','')));
+    $('#clear_sentence').click(()=> $.post('/clear_sentence',{},()=> { $('#asl_sentence,#translated_text,#input_asl_images').text('').empty(); }));
+    $('#backspace').click(()=> $.post('/backspace',{}, fetchSentence));
+    $('#speak_sentence').click(()=> $.post('/speak_sentence'));
+    $('#translate_sentence').click(()=> {
+        let lang = $('#language_select').val();
+        $.ajax({url:'/translate_sentence', method:'POST', contentType:'application/json', data:JSON.stringify({lang}),
+            success: data=>$('#translated_text').text(data.status==="translated"?data.translated:'')
+        });
+    });
+    $('#speak_translated').click(()=> {
+        let text=$('#translated_text').text();
+        let lang=$('#language_select').val();
+        if(text) $.ajax({url:'/speak_translated', method:'POST', contentType:'application/json', data:JSON.stringify({text,lang})});
+    });
+    setInterval(fetchSentence,500);
+});
+
+// Speech Recognition
+let recognition;
+const micButton = document.getElementById('mic_button');
+const stopButton = document.getElementById('stop_listen');
+const showButton = document.getElementById('show_asl');
+const inputBox = document.getElementById('letter_input');
+const aslContainer = document.getElementById('input_asl_images');
+
+function initSpeechRecognition() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SpeechRecognition){ alert("Use Chrome/Edge on HTTPS or localhost."); return null; }
+    recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.lang='en-US';
+    recognition.interimResults=false;
+    recognition.onstart = ()=> micButton.innerText="🎤 Listening...";
+    recognition.onend = ()=> micButton.innerText="🎤 Speak";
+    recognition.onerror = e=>{ console.error(e); micButton.innerText="🎤 Speak"; };
+    recognition.onresult = event=>{
+        let transcript = event.results[event.results.length-1][0].transcript.trim().toUpperCase();
+        inputBox.value += transcript.replace(/[^A-Z]/g, "");
+        showASLImage(transcript);
+    };
+    return recognition;
+}
+recognition = initSpeechRecognition();
+micButton.addEventListener('click', ()=>{ if(recognition) recognition.start(); });
+stopButton.addEventListener('click', ()=>{ if(recognition) recognition.stop(); });
+
+// FIXED: Now supports multi-letter input for ASL conversion
+showButton.addEventListener('click', ()=>{ 
+    const letters = inputBox.value.trim().toUpperCase(); 
+    aslContainer.innerHTML = "";
+    if(!letters) return;
+    fetch('/get_asl_images', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({letters})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.images && data.images.length > 0){
+            data.images.forEach(imgPath=>{
+                const img = document.createElement('img');
+                img.src = imgPath;
+                img.width = 100;
+                img.height = 100;
+                aslContainer.appendChild(img);
+            });
+        } else {
+            const msg = document.createElement('p');
+            msg.textContent = "No ASL images found.";
+            aslContainer.appendChild(msg);
+        }
+    });
+});
+
+// FIXED FUNCTION: Handles multiple letters properly
+function showASLImage(letters){
+    letters = letters.toUpperCase().replace(/[^A-Z]/g, "");
+    aslContainer.innerHTML = "";
+    if(!letters) return;
+    fetch('/get_asl_images', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({letters})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.images && data.images.length > 0){
+            data.images.forEach(imgPath=>{
+                const img=document.createElement('img');
+                img.src=imgPath;
+                img.width=100;
+                img.height=100;
+                aslContainer.appendChild(img);
+            });
+        }
+    });
+}
+
+// Learn ASL button
+$('#learn_asl').click(()=> { 
+    $('#asl_alphabets').show(); 
+});
+</script>
+
+</body>
+</html>
